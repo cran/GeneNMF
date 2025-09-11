@@ -19,9 +19,9 @@ runGSEA(
 
 \item{universe}{Background universe of gene symbols (passed on to \code{fgsea::fora})}
 
-\item{category}{GSEA main category (e.g. "H" or "C5")}
+\item{category}{GSEA main category/collection (e.g. "H" or "C5")}
 
-\item{subcategory}{GSEA subcategory}
+\item{subcategory}{GSEA subcategory/subcollection}
 
 \item{species}{Species for GSEA analysis. For a list of the available species,
 type \code{msigdbr::msigdbr_species()}}
@@ -41,6 +41,7 @@ sets from MSigDB. Note: this is an optional function, which is conditional
 to the installation of suggested packages \code{fgsea} and \code{msigdbr}.
 }
 \examples{
+\donttest{
 data(sampleObj)
 geneset <- c("BANK1","CD22","CD79A","CD19","IGHD","IGHG3","IGHM")
 #test is conditional on availability of suggested packages
@@ -50,5 +51,5 @@ if (requireNamespace("fgsea", quietly=TRUE) &
        universe=rownames(sampleObj),
        category = "C8")
 }
-
+}
 }
