@@ -12,23 +12,29 @@ multiNMF(
   hvg = NULL,
   nfeatures = 2000,
   L1 = c(0, 0),
+  loss = c("mse", "gp", "nb", "gamma", "inverse_gaussian", "tweedie"),
   min.exp = 0.01,
   max.exp = 3,
   center = FALSE,
   scale = FALSE,
   min.cells.per.sample = 10,
   hvg.blocklist = NULL,
-  seed = 123
+  seed = 123,
+  ...
 )
 }
 \arguments{
-\item{obj.list}{A list of Seurat objects}
+\item{obj.list}{A list of Seurat objects. If the list is named, the names
+are used as sample identifiers; otherwise samples are named 
+'sample1', 'sample2', etc.}
 
 \item{assay}{Get data matrix from this assay}
 
 \item{slot}{Get data matrix from this slot (=layer)}
 
-\item{k}{Number of target components for NMF (can be a vector)}
+\item{k}{Number of target components for NMF (can be a vector). Must be
+integers larger than 1, and smaller than the number of cells and
+genes in each sample}
 
 \item{hvg}{List of pre-calculated variable genes to subset the matrix.
 If hvg=NULL it calculates them automatically}
@@ -36,6 +42,9 @@ If hvg=NULL it calculates them automatically}
 \item{nfeatures}{Number of HVG, if calculate_hvg=TRUE}
 
 \item{L1}{L1 regularization term for NMF}
+
+\item{loss}{loss function: "mse" (default), "gp", "nb", "gamma",
+"inverse_gaussian", or "tweedie". Requires RcppML >= 1.0.0}
 
 \item{min.exp}{Minimum average log-expression value for retaining genes}
 
@@ -45,26 +54,33 @@ If hvg=NULL it calculates them automatically}
 
 \item{scale}{Whether to scale the data matrix}
 
-\item{min.cells.per.sample}{Minimum numer of cells per sample (smaller 
+\item{min.cells.per.sample}{Minimum number of cells per sample (smaller 
 samples will be ignored)}
 
 \item{hvg.blocklist}{Optionally takes a vector or list of vectors of gene
 names. These genes will be ignored for HVG detection. This is useful
-to mitigateeffect of genes associated with technical artifacts and
+to mitigate effect of genes associated with technical artifacts and
 batch effects (e.g. mitochondrial), and to exclude TCR and BCR 
 adaptive immune(clone-specific) receptors. If set to `NULL` no genes 
 will be excluded}
 
 \item{seed}{Random seed}
+
+\item{...}{Advanced parameters for RcppML::nmf}
 }
 \value{
 Returns a list of NMF programs, one for each sample and for each
-    value of 'k'. The format of each program in the list follosw the
+    value of 'k'. The format of each program in the list follows the
     structure of \code{\link[RcppML]{nmf}} factorization models.
 }
 \description{
 Given a list of Seurat objects, run non-negative matrix factorization on 
 each sample individually, over a range of target NMF components (k).
+}
+\details{
+NMF is run on sparse matrices if the 'Matrix' package is 
+    attached (\code{library(Matrix)}), which reduces memory usage on 
+    large datasets. Otherwise, the data matrix is converted to dense format.
 }
 \examples{
 library(Seurat)

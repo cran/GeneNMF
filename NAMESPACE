@@ -6,8 +6,8 @@ export(getDataMatrix)
 export(getMetaPrograms)
 export(getNMFgenes)
 export(multiNMF)
-export(multiPCA)
 export(plotMetaPrograms)
+export(renameMetaPrograms)
 export(runGSEA)
 export(runNMF)
 import(Seurat)
@@ -17,17 +17,19 @@ importFrom(Seurat,GetAssayData)
 importFrom(cluster,silhouette)
 importFrom(colorspace,hex)
 importFrom(dendextend,prune)
-importFrom(irlba,prcomp_irlba)
 importFrom(lsa,cosine)
 importFrom(methods,is)
-importFrom(methods,new)
 importFrom(pheatmap,pheatmap)
-importFrom(stats,as.dendrogram)
-importFrom(stats,as.dist)
-importFrom(stats,as.hclust)
-importFrom(stats,cutree)
-importFrom(stats,dist)
-importFrom(stats,hclust)
-importFrom(utils,head)
-importFrom(utils,packageVersion)
+importFrom(stats,
+  as.dendrogram,
+  as.dist,
+  as.hclust,
+  cutree,
+  dist,
+  hclust
+)
+importFrom(utils,
+  head,
+  packageVersion
+)
 importFrom(viridis,viridis)
